@@ -4,7 +4,7 @@ import gsap from 'gsap'
 export function createhowitWorksTimeline(section:HTMLElement) {
 
 
-    const intro = gsap.timeline({
+    const intro = gsap.timeline({ 
 
         scrollTrigger:{
             trigger:section,

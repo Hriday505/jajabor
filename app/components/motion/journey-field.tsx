@@ -1,9 +1,12 @@
-
 import { ChevronDown, Map, Search, Sparkle } from "lucide-react";
 
-
-
- export default  function JourneyField({ label, value }: { label: string; value: string }) {
+export default function JourneyField({
+  label,
+  value,
+}: {
+  label: string;
+  value: string;
+}) {
   return (
     <button
       type="button"
@@ -11,7 +14,9 @@ import { ChevronDown, Map, Search, Sparkle } from "lucide-react";
     >
       <Map className="size-4 shrink-0" strokeWidth={1.7} />
       <span className="min-w-0 flex-1">
-        <span className="block text-[11px] leading-none text-black/40">{label}</span>
+        <span className="block text-[13px] leading-none text-black/40">
+          {label}
+        </span>
         <strong className="font-display mt-1 block truncate text-sm font-bold leading-none">
           {value}
         </strong>

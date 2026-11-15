@@ -1,8 +1,6 @@
 import type { PopularDestination } from "@/types/popular-destination";
 
 export const popularDestinations = [
-
-  
   {
     id: "popular-agra",
     name: "Agra",

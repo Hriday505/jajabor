@@ -10,8 +10,7 @@ export const journeyCta = {
     label: "Explore more",
     href: "#popular-destinations",
   },
-  supportingText:
-    "Join thousands of travelers already exploring with GlobeTrail",
+  supportingText: "Join thousands of travelers already exploring with Jajabor",
   signature: "Best travel",
   stamps: [
     {

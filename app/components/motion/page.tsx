@@ -1,11 +1,5 @@
+import Hero from "./hero-motion";
 
-import Hero from "./hero-motion"
-
-export default function HeroSection(){
-
-
-    return (
-
-       <Hero></Hero>
-    )
+export default function HeroSection() {
+  return <Hero></Hero>;
 }

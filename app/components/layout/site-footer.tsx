@@ -14,7 +14,7 @@ export function SiteFooter() {
               <br />
               straight to your inbox
             </h2>
-            <p className="mt-5 max-w-[250px] text-base leading-relaxed text-black/65 sm:text-lg">
+            <p className="mt-5 max-w-[250px] text-base leading-relaxed text-black/65 sm:text-md">
               Practical advice and uplifting stories to help you care for your
               mind.
             </p>
@@ -67,7 +67,8 @@ export function SiteFooter() {
         <Link
           href="/"
           aria-label="GlobeTrail home"
-          className="font-display mt-7 flex w-full items-center justify-center whitespace-nowrap text-[clamp(4rem,14.8vw,13rem)] font-semibold uppercase leading-[0.78] tracking-[-0.065em] text-[#187cf5] focus-visible:rounded-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#187cf5]/40 sm:mt-9">
+          className="font-display mt-7 flex w-full items-center justify-center whitespace-nowrap text-[clamp(4rem,14.8vw,13rem)] font-semibold uppercase leading-[0.78] tracking-[-0.065em] text-[#187cf5] focus-visible:rounded-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#187cf5]/40 sm:mt-9"
+        >
           <span>JAJA</span>
           <span
             aria-hidden="true"

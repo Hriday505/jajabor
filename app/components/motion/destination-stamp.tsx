@@ -1,28 +1,26 @@
-
 import Image from "next/image";
 import { motion } from "motion/react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-
-export default  function DestinationStamp({
+export default function DestinationStamp({
   name,
   image,
   alt,
-  rotation=0
+  rotation = 0,
 }: {
   name: string;
   image: string;
   alt: string;
-  rotation?:number;
+  rotation?: number;
 }) {
   return (
     <article
       data-stamp-card
       className="shrink-0"
       style={{
-      rotate: `${rotation}deg`,
-    }}
+        rotate: `${rotation}deg`,
+      }}
     >
       <h2 className="font-display mb-3 text-base font-bold sm:text-lg">
         {name}

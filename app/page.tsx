@@ -6,10 +6,15 @@ import PopularDestinations from "@/app/components/section/popular-destinations/p
 import TestimonialsSection from "@/app/components/section/testimonials/testimonials";
 import JourneyCtaSection from "@/app/components/section/journey-cta/journey-cta";
 import { SiteFooter } from "@/app/components/layout/site-footer";
+import { JsonLd } from "./components/seo/json-ld";
+import { travelAgecySchema, websiteSchema } from "@/lib/schema";
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={travelAgecySchema} />
+      <JsonLd data={websiteSchema} />
+
       <main>
         <SiteHeader />
         <Hero />
@@ -17,8 +22,9 @@ export default function Home() {
         <HowItWorksSection />
         <PopularDestinations />
         <TestimonialsSection />
-        <JourneyCtaSection />
+        <JourneyCtaSection />|
       </main>
+
       <SiteFooter />
     </>
   );

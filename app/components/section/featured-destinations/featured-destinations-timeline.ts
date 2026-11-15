@@ -1,22 +1,13 @@
 import gsap from "gsap";
 
-
-
 export function createFeaturedDestinationsTimeline(section: HTMLElement) {
-
   const intro = gsap.timeline({
-
     scrollTrigger: {
-
       trigger: section,
       start: "top 72%",
       once: true,
-
     },
-
   });
-
-
 
   intro
     .from("[data-featured-heading]", {
@@ -59,7 +50,7 @@ export function createFeaturedDestinationsTimeline(section: HTMLElement) {
   gsap.fromTo(
     "[data-featured-image]",
     { scale: 1 },
-                                          
+
     {
       scale: 1.18,
       ease: "none",
@@ -67,13 +58,11 @@ export function createFeaturedDestinationsTimeline(section: HTMLElement) {
         trigger: "[data-featured-media]",
         start: "top bottom",
         end: "bottom top",
-        scrub: 1,         
-        invalidateOnRefresh: true,             
-      },                                     
-    },                                       
-  );                                         
+        scrub: 1,
+        invalidateOnRefresh: true,
+      },
+    },
+  );
 
   return intro;
-
-
 }

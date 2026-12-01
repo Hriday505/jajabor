@@ -1,18 +1,13 @@
 import gsap from "gsap";
 
 export function createPreloaderTimeline(
-  
   root: HTMLElement,
   onComplete: () => void,
 ) {
   const context = gsap.context(() => {
-
-
     const timeline = gsap.timeline({
-
       defaults: { ease: "power3.out" },
       onComplete,
-
     });
 
     timeline

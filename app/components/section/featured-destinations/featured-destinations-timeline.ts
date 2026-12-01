@@ -1,22 +1,18 @@
 import gsap from "gsap";
-
-
+import { prefersReducedMotion } from "@/lib/motion";
 
 export function createFeaturedDestinationsTimeline(section: HTMLElement) {
+  // This also skips the scroll-linked zoom (parallax) below.
+  // Zoom/parallax tied to scrolling is the motion most likely to cause dizziness.
+  if (prefersReducedMotion()) return null;
 
   const intro = gsap.timeline({
-
     scrollTrigger: {
-
       trigger: section,
       start: "top 72%",
       once: true,
-
     },
-
   });
-
-
 
   intro
     .from("[data-featured-heading]", {
@@ -59,7 +55,7 @@ export function createFeaturedDestinationsTimeline(section: HTMLElement) {
   gsap.fromTo(
     "[data-featured-image]",
     { scale: 1 },
-                                          
+
     {
       scale: 1.18,
       ease: "none",
@@ -67,13 +63,11 @@ export function createFeaturedDestinationsTimeline(section: HTMLElement) {
         trigger: "[data-featured-media]",
         start: "top bottom",
         end: "bottom top",
-        scrub: 1,         
-        invalidateOnRefresh: true,             
-      },                                     
-    },                                       
-  );                                         
+        scrub: 1,
+        invalidateOnRefresh: true,
+      },
+    },
+  );
 
   return intro;
-
-
 }

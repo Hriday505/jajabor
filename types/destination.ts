@@ -5,3 +5,5 @@ export type DestinationType = {
   alt: string;
   rotation?: number;
 };
+
+

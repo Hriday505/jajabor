@@ -1,11 +1,14 @@
 import gsap from "gsap";
+import { prefersReducedMotion } from "@/lib/motion";
 
 export function createFooterTimeline(footer: HTMLElement) {
+
+  
   const select = gsap.utils.selector(footer);
   const menus = select<HTMLElement>("[data-footer-menu]");
   const brandMark = select<HTMLElement>("[data-footer-brand-mark]");
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (prefersReducedMotion()) {
     gsap.set([...menus, ...brandMark], { clearProps: "all" });
     return;
   }

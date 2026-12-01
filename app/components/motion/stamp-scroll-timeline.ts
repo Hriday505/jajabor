@@ -1,10 +1,13 @@
 import gsap from "gsap";
+import { prefersReducedMotion } from "@/lib/motion";
 
 interface TimelineConfig {
   scope: React.RefObject<HTMLElement | null> | any;
 }
 
 export function createStampTimeline({ scope }: TimelineConfig) {
+  if (prefersReducedMotion()) return null;
+
   const timeline = gsap.timeline({ paused: true });
 
   // Helper utility function to fetch safe, scoped selectors inside your component

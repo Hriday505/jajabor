@@ -55,9 +55,7 @@ export default function FeaturedDestinations() {
               >
                 Explore more
               </Link>
-              <h2 className="font-display  py-8 min-h-14 text-lg font-bold uppercase underline-offset-4 transition-colors hover:text-[#187cf5] hover:underline">
-                Watch review
-              </h2>
+            
             </div>
           </div>
         </div>

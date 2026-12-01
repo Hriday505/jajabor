@@ -1,6 +1,9 @@
 import gsap from "gsap";
+import { prefersReducedMotion } from "@/lib/motion";
 
 export function DestinationOrbTimeline(section: HTMLElement) {
+  if (prefersReducedMotion()) return null;
+
   const destionation = gsap.timeline({
     scrollTrigger: {
       trigger: section,

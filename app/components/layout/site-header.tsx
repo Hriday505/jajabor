@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { Search } from "lucide-react";
-
+import { MobileMenu } from "./mobileMenue";
 const navItems = ["PACKAGES", "PLANE", "TRAIN", "HOTEL"];
 
 export function SiteHeader() {
   return (
     <header className="absolute inset-x-0 top-0 z-50 px-3 pt-2 sm:px-6 sm:pt-3 lg:px-7">
       <div className="paper-header mx-auto flex h-16 max-w-[1440px] items-center justify-between bg-white px-4 text-[#090909] sm:h-[76px] sm:px-7 lg:px-10">
+        <MobileMenu></MobileMenu>
+        
         <Link
           href="/"
           aria-label="Jajabor home"
@@ -19,8 +21,8 @@ export function SiteHeader() {
 
         <nav
           aria-label="Primary navigation"
-          className="font-display hidden items-center gap-5 text-lg font-bold md:flex lg:gap-7"
-        >
+          className="font-display hidden items-center gap-5 text-lg font-bold md:flex lg:gap-7">
+
           {navItems.map((item) => (
             <Link
               key={item}

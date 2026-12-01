@@ -14,7 +14,7 @@ export default function JourneyField({
     >
       <Map className="size-4 shrink-0" strokeWidth={1.7} />
       <span className="min-w-0 flex-1">
-        <span className="block text-[13px] leading-none text-black/40">
+        <span className="block text-[13px] leading-none text-black/60">
           {label}
         </span>
         <strong className="font-display mt-1 block truncate text-sm font-bold leading-none">

@@ -46,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${lora.variable} ${oswald.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col sr-only:focus-within:not-sr-only">
         <Preloader>{children}</Preloader>
       </body>
     </html>

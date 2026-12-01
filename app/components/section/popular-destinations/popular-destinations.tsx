@@ -8,6 +8,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/all";
 import { DestinationOrbTimeline } from "./destination";
 
+
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const desktopPlacements = [
@@ -73,9 +74,7 @@ export default function PopularDestinations() {
               >
                 Explore more
               </Link>
-              <span className="font-display text-lg font-semibold uppercase">
-                Watch review
-              </span>
+           
             </div>
           </div>
         </header>

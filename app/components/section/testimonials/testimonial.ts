@@ -1,6 +1,9 @@
 import gsap from "gsap";
+import { prefersReducedMotion } from "@/lib/motion";
 
 export function TestimonialTimeline(section: HTMLElement) {
+  if (prefersReducedMotion()) return null;
+
   const testimonial = gsap.timeline({
     scrollTrigger: {
       trigger: section,

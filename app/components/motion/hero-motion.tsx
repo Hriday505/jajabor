@@ -10,6 +10,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { createStampTimeline } from "./stamp-scroll-timeline";
+import { prefersReducedMotion } from "@/lib/motion";
 
 const PRELOADER_COMPLETE_EVENT = "jajabor:preloader-complete";
 
@@ -27,6 +28,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 // };
 
 export default function Hero() {
+
   const heroRef = useRef<HTMLElement>(null);
 
   const stampTrackRef = useRef<HTMLDivElement>(null);
@@ -35,18 +37,34 @@ export default function Hero() {
 
   useGSAP(
     (context) => {
+
+
       // 1. Initialize timelines safely inside the GSAP context scope
+      // Both return null when the visitor prefers reduced motion (see lib/motion.ts).
       const timeline = createHeroTimeline({ scope: heroRef });
       const timeline2 = createStampTimeline({ scope: stampTrackRef });
 
-      const playHero = () => timeline.play();
-      const stampplay = () => timeline2.play();
+
+      const playHero = () => timeline?.play();
+      const stampplay = () => timeline2?.play();
+
+
 
       // 2. Setup Scroll-driven dynamic counters
+      // Reduced motion: skip counting. The HTML already shows the final number (see milestone.tsx).
 
-      if (countTrackRef.current) {
-        const counters =
-          countTrackRef.current.querySelectorAll<HTMLElement>("[data-counter]");
+      if (countTrackRef.current && !prefersReducedMotion()) {
+
+        const counters =  countTrackRef.current.querySelectorAll<HTMLElement>("[data-counter]");
+
+        // The server sends the REAL number ("10K") so Google, no-JS visitors and
+        // reduced-motion visitors see it. Only here, when we're about to animate,
+        // do we reset it to 0 so it can count up.
+        counters.forEach((element) => {
+
+          element.textContent = `0${element.dataset.suffix ?? ""}`;
+
+        });
 
         const counterTimeline = gsap.timeline({
           scrollTrigger: {
@@ -90,6 +108,7 @@ export default function Hero() {
       // 3. Preloader Event Listener & Layout Refresh Logic
 
       const handlePreloaderComplete = () => {
+
         playHero();
         stampplay();
 
@@ -115,8 +134,8 @@ export default function Hero() {
           handlePreloaderComplete,
         );
 
-        timeline.kill();
-        timeline2.kill();
+        timeline?.kill();
+        timeline2?.kill();
       };
     },
     { scope: heroRef },
@@ -181,13 +200,15 @@ export default function Hero() {
               <button
                 type="submit"
                 aria-label="Search journeys"
-                className="grid h-[54px] w-full rounded-[5px] shrink-0 place-items-center bg-[#3489f5] text-white transition-colors hover:bg-[#126fdf] sm:w-[58px]"
+                className="grid h-[54px] w-full rounded-[5px] shrink-0 place-items-center bg-[#126fdf]  hover:bg-[#0d5bbf] text-white transition-colors hover:bg-[#126fdf] sm:w-[58px]"
               >
                 <Search className="size-5" />
               </button>
             </form>
           </div>
         </div>
+        
+       <h2 className="sr-only">Popular destinations</h2>
 
         <div
           data-hero-stamp
@@ -216,9 +237,9 @@ export default function Hero() {
           </div>
 
           <div data-static-milestone className="flex flex-col -ml-68">
-            <h4 className="font-display text-[clamp(3.2rem,6.1vw,4rem)] font-bold uppercase leading-[1.2] tracking-[-0.035em]">
+            <p className="font-display text-[clamp(3.2rem,6.1vw,4rem)] font-bold uppercase leading-[1.2] tracking-[-0.035em]">
               24/7
-            </h4>
+            </p>
 
             <span>Travel Assistance</span>
           </div>

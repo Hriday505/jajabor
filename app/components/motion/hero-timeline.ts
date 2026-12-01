@@ -1,11 +1,15 @@
 import gsap, { selector } from "gsap";
 import React from "react";
+import { prefersReducedMotion } from "@/lib/motion";
 
 interface TimelineConfig {
   scope: React.RefObject<HTMLElement | null> | any;
 }
 
 export function createHeroTimeline({ scope }: TimelineConfig) {
+  // Reduced motion: no timeline at all, so the hero text simply stays visible.
+  if (prefersReducedMotion()) return null;
+
   const timeline = gsap.timeline({ paused: true });
 
   // Helper utility function to fetch safe, scoped selectors inside your component

@@ -1,6 +1,9 @@
 import gsap from "gsap";
+import { prefersReducedMotion } from "@/lib/motion";
 
 export function createhowitWorksTimeline(section: HTMLElement) {
+  if (prefersReducedMotion()) return null;
+
   const intro = gsap.timeline({
     scrollTrigger: {
       trigger: section,
